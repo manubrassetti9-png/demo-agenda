@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudio Alma</title>
+<meta name="claude:search" content="Demo del sitio web de una peluquería y estética con turnos online: corte, color, barbería, uñas y estética facial se reservan desde el celular con seña, eligiendo profesional y horario. Incluye ficha de color de la clienta, aviso de retoque y el panel del local con agenda por profesional. Datos de ejemplo.">
+<meta name="description" content="Demo de sitio con turnos online para una peluquería y estética. Datos de ejemplo.">
+<meta name="theme-color" content="#3a1d34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css?v=5"><link rel="stylesheet" href="theme.css?v=5">
+<style>
+/* VOICE everyday: the website a well-reviewed neighbourhood salon would actually ship
+   IDEA book your chair in a minute, and the salon remembers your colour
+   PICTURE an arched mirror with scissors and comb above the live "Turnos libres" card; below, the client's colour card
+   COLOUR warm cream page, deep plum hero, blush for calls to action
+   TYPE DM Serif Display for titles, DM Sans for text
+   LAYOUT laptop: hero text left, mirror and slot card right; phone: title, card, then sections stacked */
+:root{--bg:light-dark(#fbf7f3,#140d13);--card:light-dark(#ffffff,#1c1219)}
+.hero{background:radial-gradient(110% 90% at 90% 0,#5a2b4f 0,#3a1d34 55%,#2a1426 100%)}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+.hero .btn.line{color:#fff}
+.mirror{display:block;width:min(240px,62%);height:auto;margin:0 0 -8px auto;position:relative;z-index:1}
+.band.tint{background:light-dark(#f4e9e4,#1f141d)}
+.urg .btn{background:#3a1d34;color:#fff}
+.where{display:grid;gap:4px}
+.where b{font-size:17px}
+.fcard{background:var(--card);border-radius:24px;border:1px solid var(--line);padding:22px;max-width:480px;margin-inline:auto;box-shadow:0 24px 48px -30px rgba(58,29,52,.5)}
+.fcard .top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.fcard .pic{width:60px;height:60px;border-radius:50%;background:#f6c9b9;display:grid;place-items:center;flex:none;font:400 24px var(--fd);color:#3a1d34}
+.fcard h3{font-size:26px}
+.fcard p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.frow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.frow span{color:var(--mut)}
+.frow b{text-align:right}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:linear-gradient(135deg,#b07a4f,#e2b98d)}
+.nextv{margin-top:12px;background:color-mix(in srgb,#f6c9b9 45%,var(--card));border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px}
+</style>
+</head>
+<body data-view="site">
+<div id="site">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#"><span class="mark bmark"></span><span class="bname">Estudio Alma</span></a>
+  <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#ficha">Tu ficha</a><a href="#equipo">Equipo</a><a href="#horarios">Horarios</a></nav>
+  <a class="btn sm" href="#reservar">Reservar turno</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Tu turno, cuando a vos te queda bien.</h1>
+    <p class="lead">Corte, color, barbería, uñas y estética. Elegís con quién y a qué hora desde el celular, a cualquier hora, y te avisamos antes del turno.</p>
+    <div class="ctas"><a class="btn alt" href="#reservar">Reservar turno</a><button class="btn line" data-wa>Escribinos</button></div>
+    <ul class="facts">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reservás en un minuto</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Guardamos tu fórmula de color</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>Aviso antes de cada turno</li>
+    </ul>
+  </div>
+  <div class="side">
+    <svg class="mirror" viewBox="0 0 240 150" aria-hidden="true">
+      <path d="M60 150V70a60 60 0 0 1 120 0v80" fill="#f6c9b9" opacity=".18"/>
+      <path d="M72 150V72a48 48 0 0 1 96 0v78" fill="none" stroke="#f6c9b9" stroke-width="3"/>
+      <g transform="rotate(-28 120 88)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+        <circle cx="104" cy="122" r="11"/><circle cx="136" cy="122" r="11"/>
+        <path d="M110 112 138 46M130 112 102 46"/>
+      </g>
+      <g transform="rotate(18 190 98)">
+        <rect x="176" y="40" width="22" height="98" rx="6" fill="#f6c9b9"/>
+        <path d="M176 52h-9M176 62h-9M176 72h-9M176 82h-9M176 92h-9M176 102h-9M176 112h-9M176 122h-9" stroke="#f6c9b9" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <circle cx="40" cy="40" r="4" fill="#f6c9b9"/><circle cx="26" cy="64" r="2.5" fill="#f6c9b9"/><circle cx="214" cy="20" r="3" fill="#f6c9b9"/>
+    </svg>
+    <div class="slotcard" id="slotcard"></div>
+  </div>
+</div></section>
+
+<section class="band" id="servicios"><div class="wrap">
+  <div class="sec-h"><h2>Servicios y precios</h2><p>Precios de referencia. El color y las mechas dependen del largo: te lo confirmamos antes de empezar.</p></div>
+  <div class="svcs" id="svc-list"></div>
+</div></section>
+
+<section class="band tint" id="ficha"><div class="wrap split">
+  <div>
+    <h2>Nos acordamos de cómo te gusta.</h2>
+    <p class="lead">Tu fórmula de color, tu corte y tus preferencias quedan guardados. La próxima vez te hacemos exactamente lo mismo, aunque te atienda otra persona.</p>
+    <ul class="ticks">
+      <li>Confirmación al reservar y recordatorio el día antes.</li>
+      <li>Aviso cuando te toca el retoque de raíz, con el link para reservar.</li>
+      <li>Cambiás o cancelás el turno desde el mismo aviso.</li>
+      <li>Si se libera un horario antes, te lo ofrecemos.</li>
+    </ul>
+    <a class="btn" href="#reservar">Reservar turno</a>
+  </div>
+  <div class="fcard" aria-label="Ejemplo de ficha de clienta">
+    <div class="top"><span class="pic">L</span><div><h3>Lucía</h3><p>Clienta desde 2021 · 14 visitas</p></div></div>
+    <div class="frow"><span>Color</span><b><i class="swatch"></i>7.1 + 6 % · 35 min</b></div>
+    <div class="frow"><span>Corte</span><b>Largo medio, capas suaves</b></div>
+    <div class="frow"><span>Le atiende</span><b>Valentina</b></div>
+    <div class="frow"><span>Preferencia</span><b>Café sin azúcar</b></div>
+    <div class="nextv" id="ficha-next"></div>
+  </div>
+</div></section>
+
+<section class="band" id="equipo"><div class="wrap">
+  <div class="sec-h"><h2>El equipo</h2><p>Reservás con quien ya te conoce, o con el primero que tenga lugar.</p></div>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="urg"><div class="wrap">
+  <div><h2>¿Tenés un evento? Te hacemos lugar.</h2><p id="urg-next"></p></div>
+  <button class="btn" data-book="4">Reservar peinado</button>
+</div></section>
+
+<section class="band" id="horarios"><div class="wrap">
+  <div class="info">
+    <div><h3>Horarios</h3><ul class="hours" id="hours"></ul></div>
+    <div class="where"><h3>Dónde estamos</h3><b>Av. Brasil 2840, Pocitos</b><span class="mut">Planta baja, a media cuadra de la rambla.</span><span class="mut">Teléfono y WhatsApp: 099 555 020</span></div>
+    <div><h3>Formas de pago</h3><p class="mut" style="margin:0">Efectivo, débito, crédito y transferencia. La seña de la reserva se paga online y se descuenta del total.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="preguntas"><div class="wrap split" style="align-items:start">
+  <div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escribinos y te respondemos.</p><button class="btn wa" data-wa>Escribinos</button></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap"><h2>Tu próximo turno, en un minuto.</h2><a class="btn" href="#reservar">Reservar turno</a></div></section>
+<footer class="site"><div class="wrap"><span><b class="bname">Estudio Alma</b> · Av. Brasil 2840 · 099 555 020</span><span>Sitio de demostración con datos de ejemplo.</span></div></footer>
+</div>
+
+<script src="config.js?v=5"></script>
+<script src="../app.js?v=5"></script>
+</body>
+</html>

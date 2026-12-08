@@ -19,23 +19,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta
 main{max-width:1000px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
 p{color:var(--mut);margin:0 0 28px;max-width:36em}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 a.c{display:block;border-radius:24px;padding:28px;text-decoration:none;color:#fff;min-height:220px;position:relative}
 a.c b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
 a.c span{opacity:.9}
 a.c em{position:absolute;left:28px;bottom:24px;font-style:normal;font-weight:800;background:#fff;border-radius:12px;padding:10px 16px}
 .d{background:#0b2e86}.d em{color:#0b2e86}
 .v{background:#0f4a35}.v em{color:#0f4a35}
+.b{background:#3a1d34}.b em{color:#3a1d34}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Turnos online para consultorios</h1>
-  <p>Dos demos con datos de ejemplo: el sitio que ve el cliente, la reserva con seña, el asistente de WhatsApp y el panel del negocio.</p>
+  <h1>Turnos online para tu negocio</h1>
+  <p>Tres demos con datos de ejemplo: el sitio que ve el cliente, la reserva con seña, el asistente de WhatsApp y el panel del negocio.</p>
   <div class="g">
     <a class="c d" href="odontologia/"><b>Clínica dental</b><span>Tratamientos, urgencias en el día y controles de 6 meses.</span><em>Ver demo →</em></a>
     <a class="c v" href="veterinaria/"><b>Veterinaria</b><span>Consultas, vacunas, peluquería y carnet de vacunas digital.</span><em>Ver demo →</em></a>
+    <a class="c b" href="belleza/"><b>Peluquería y estética</b><span>Corte, color, barbería, uñas y ficha de color de cada clienta.</span><em>Ver demo →</em></a>
   </div>
 </main>
 </body>

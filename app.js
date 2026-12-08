@@ -1,7 +1,7 @@
 /* Motor de las demos: sitio con turnos libres, reserva con seña, asistente de WhatsApp y panel del consultorio.
    Cada página define window.CFG con los datos del rubro. Todo es de ejemplo y queda guardado solo en este navegador. */
 {
-const C=window.CFG,VET=C.rub==="vet";
+const C=window.CFG,VET=C.rub==="vet",TX=C.txt||{};
 const MODE=document.body.dataset.mode==="panel"?"panel":"site";
 if(MODE==="site"&&location.hash==="#panel")location.replace("panel/"+location.search);
 const $=id=>document.getElementById(id);
@@ -58,7 +58,7 @@ function seed(){
  S.log=[];
  if(d)S.log.push({t:t(160),k:"pay",a:"Seña recibida · "+first(P(d)[0]),b:money(sena(d.svc))+" por "+SV[d.svc].n+", "+rel(d.day)+" "+hm(d.min)});
  if(c)S.log.push({t:t(115),k:"bot",a:"El asistente agendó a "+first(P(c)[0]),b:"Escribió por WhatsApp a las "+t(116)+" y reservó solo"});
- S.log.push({t:t(70),k:"move",a:"Turno liberado y vuelto a ofrecer",b:"Un paciente pidió cambiar el día desde el recordatorio"});
+ S.log.push({t:t(70),k:"move",a:"Turno liberado y vuelto a ofrecer",b:(TX.who||"Un paciente")+" pidió cambiar el día desde el recordatorio"});
  if(a)S.log.push({t:t(40),k:"rem",a:"Recordatorio 24 h · "+first(P(a)[0])+" confirmó",b:SV[a.svc].n+", "+rel(a.day)+" "+hm(a.min)});
  return S}
 function addLog(k,a,b){S.log.push({t:hm(Math.min(nowMin(),23*60+59)),k,a,b});save()}
@@ -109,7 +109,7 @@ const STEPS=["Servicio","Profesional","Día y hora","Tus datos","Seña"];
 function hdr(){return '<div class="steps">'+STEPS.map((x,i)=>'<i class="'+(i<=F.step?"on":"")+'"></i>').join("")+'</div><div class="stepn">Paso '+(F.step+1)+' de 5 · '+STEPS[F.step]+'</div>'}
 function renderBook(){
  const el=$("sbody");let h="";const s=F.si!=null?SV[F.si]:null;
- if(F.step===0){h=hdr()+"<h3>¿Qué necesitás?</h3><p class='sub'>"+(VET?"Elegí el servicio para tu mascota.":"Elegí el tipo de consulta.")+"</p>"+SV.map((x,i)=>'<button class="opt" data-svc="'+i+'"><span class="ic">'+(C.icons[x.ic]||C.icons.def)+'</span><span><b>'+esc(x.n)+'</b><span class="m">'+x.min+' min'+(x.desde?" · precio desde":"")+'</span></span><span class="pr">'+money(x.p)+'</span></button>').join("")}
+ if(F.step===0){h=hdr()+"<h3>¿Qué necesitás?</h3><p class='sub'>"+(VET?"Elegí el servicio para tu mascota.":(TX.pick||"Elegí el tipo de consulta."))+"</p>"+SV.map((x,i)=>'<button class="opt" data-svc="'+i+'"><span class="ic">'+(C.icons[x.ic]||C.icons.def)+'</span><span><b>'+esc(x.n)+'</b><span class="m">'+x.min+' min'+(x.desde?" · precio desde":"")+'</span></span><span class="pr">'+money(x.p)+'</span></button>').join("")}
  else if(F.step===1){h=hdr()+"<h3>¿Con quién?</h3><p class='sub'>"+esc(s.n)+"</p>"+prosFor(F.si).map(p=>'<button class="opt" data-pro="'+p+'"><span class="ic r" style="background:'+PR[p].c+'">'+ini(PR[p].n)+'</span><span><b>'+esc(PR[p].n)+'</b><span class="m">'+esc(PR[p].e)+'</span></span></button>').join("")+'<button class="opt" data-pro="-1"><span class="ic">'+C.icons.any+'</span><span><b>Me da igual</b><span class="m">El primer turno libre</span></span></button><button class="back" data-back>← Volver</button>'}
  else if(F.step===2){const fr=freeFor(F.si,F.p,F.k),ok=new Map(fr.map(x=>[x.m,x.p]));if(F.m!=null&&!ok.has(F.m))F.m=null;if(F.m!=null)F.ap=ok.get(F.m);
   const all=slots(F.k),am=all.filter(m=>m<13*60),pm=all.filter(m=>m>=13*60);
@@ -122,11 +122,11 @@ function renderBook(){
   '<label class="l" for="i-tel">Celular con WhatsApp</label><input class="in" id="i-tel" inputmode="tel" autocomplete="tel" placeholder="099 123 456" value="'+esc(F.tel)+'">'+
   (VET?'<label class="l" for="i-pet">Nombre de tu mascota</label><input class="in" id="i-pet" value="'+esc(F.pet)+'"><label class="l">Es un…</label><div class="pills" data-g="esp">'+["Perro","Gato","Otro"].map(x=>'<button type="button" data-pill="'+x+'" aria-pressed="'+(F.esp===x)+'">'+x+'</button>').join("")+'</div>'
    :'<label class="l">¿Es tu primera consulta con nosotros?</label><div class="pills" data-g="fst">'+["Sí, es la primera","No, ya vine"].map(x=>'<button type="button" data-pill="'+x+'" aria-pressed="'+(F.fst===x)+'">'+x+'</button>').join("")+'</div>')+
-  '<label class="l" for="i-nota">'+(VET?"¿Algo que tengamos que saber? (opcional)":"Contanos el motivo (opcional)")+'</label><textarea class="in" id="i-nota" placeholder="'+(VET?"Ej.: está decaído desde ayer, le toca la antirrábica":"Ej.: me duele una muela de abajo")+'">'+esc(F.nota)+'</textarea>'+
+  '<label class="l" for="i-nota">'+(VET?"¿Algo que tengamos que saber? (opcional)":(TX.notaL||"Contanos el motivo (opcional)"))+'</label><textarea class="in" id="i-nota" placeholder="'+(VET?"Ej.: está decaído desde ayer, le toca la antirrábica":(TX.notaPh||"Ej.: me duele una muela de abajo"))+'">'+esc(F.nota)+'</textarea>'+
   '<div class="err" id="err">'+esc(F.err)+"</div><button class='go' data-data>Continuar</button><button class='back' data-back>← Volver</button>"}
  else if(F.step===4){const sn=sena(F.si);
   h=hdr()+"<h3>Confirmá con una seña</h3><p class='sub'>La seña asegura tu lugar y se descuenta del total. Si avisás con 24 h, te la devolvemos o pasás el turno.</p><div class='sum'>"+
-  "<div><span>"+(VET?"Servicio":"Consulta")+"</span><span>"+esc(s.n)+"</span></div><div><span>Cuándo</span><span>"+fmtL(F.k)+" · "+hm(F.m)+"</span></div><div><span>"+(VET?"Atiende":"Profesional")+"</span><span>"+esc(proN(F.ap))+"</span></div>"+(VET?"<div><span>Mascota</span><span>"+esc(F.pet)+" ("+esc(F.esp.toLowerCase())+")</span></div>":"")+
+  "<div><span>"+(VET||TX.svcL?"Servicio":"Consulta")+"</span><span>"+esc(s.n)+"</span></div><div><span>Cuándo</span><span>"+fmtL(F.k)+" · "+hm(F.m)+"</span></div><div><span>"+(VET?"Atiende":"Profesional")+"</span><span>"+esc(proN(F.ap))+"</span></div>"+(VET?"<div><span>Mascota</span><span>"+esc(F.pet)+" ("+esc(F.esp.toLowerCase())+")</span></div>":"")+
   "<div><span>Total"+(s.desde?" (desde)":"")+"</span><span>"+money(s.p)+"</span></div><div class='tot'><span>Seña ahora</span><span>"+money(sn)+"</span></div></div>"+
   "<button class='go' data-pay>Pagar seña de "+money(sn)+"</button><button class='go sec' data-nopay>Reservar sin seña (queda a confirmar)</button><p class='note'>En la demo el pago es simulado. En el sistema real se paga con un link de pago (tarjeta, débito o transferencia) y el turno se confirma solo.</p><button class='back' data-back>← Volver</button>"}
  else{const b=F.made;
@@ -197,7 +197,7 @@ function renderPanel(){
  '<div class="kpis">'+[[td.length,"turnos "+(DK[0]===TK?"hoy":rel(DK[0]))],[conf+" de "+td.length,"confirmados o ya atendidos"],[money(wk),"en señas cobradas por adelantado"],[Math.round(used/cap*100)+" %","agenda ocupada, próx. 6 días"]].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("")+'</div>'+
  '<div class="pcols"><section class="box"><div class="bh"><h2>Agenda · '+(PD===TK?"hoy, ":"")+fmtS(PD)+'</h2><div class="fpro" role="group" aria-label="Profesional"><button data-pf="-1" aria-pressed="'+(PF===-1)+'">Todos</button>'+PR.map((p,i)=>'<button data-pf="'+i+'" aria-pressed="'+(PF===i)+'"><i style="background:'+p.c+'"></i>'+esc(p.short)+'</button>').join("")+'</div></div>'+
  '<div class="dstrip">'+DK.map(k=>{const d=dOf(k),n=B.filter(b=>b.day===k&&(PF===-1||b.pro===PF)).length;return '<button class="dbtn" data-pd="'+k+'" aria-pressed="'+(k===PD)+'"><small>'+(k===TK?"hoy":DW[d.getDay()])+'</small><b>'+d.getDate()+'</b><em>'+n+' turnos</em></button>'}).join("")+'</div>'+
- '<ul class="ag">'+(list.length?list.map(b=>{const p=P(b);return '<li data-f="'+b.id+'" class="'+(b.id===NEW?"new ":"")+(b.id===curId?"now":"")+'"><span class="t">'+hm(b.min)+'<small>'+dur(b)+' min</small></span><span class="who"><b>'+esc(VET&&p[2]?p[2]+" · "+p[0]:p[0])+'</b><span><i class="pd" style="background:'+PR[b.pro].c+'"></i>'+esc(SV[b.svc].n)+' · '+esc(PR[b.pro].short)+' <em class="src" style="font-style:normal">'+SRC[b.src]+'</em></span></span><span class="act"><span class="st '+b.st+'">'+(b.id===curId?"En consulta":STL[b.st])+'</span>'+
+ '<ul class="ag">'+(list.length?list.map(b=>{const p=P(b);return '<li data-f="'+b.id+'" class="'+(b.id===NEW?"new ":"")+(b.id===curId?"now":"")+'"><span class="t">'+hm(b.min)+'<small>'+dur(b)+' min</small></span><span class="who"><b>'+esc(VET&&p[2]?p[2]+" · "+p[0]:p[0])+'</b><span><i class="pd" style="background:'+PR[b.pro].c+'"></i>'+esc(SV[b.svc].n)+' · '+esc(PR[b.pro].short)+' <em class="src" style="font-style:normal">'+SRC[b.src]+'</em></span></span><span class="act"><span class="st '+b.st+'">'+(b.id===curId?(TX.now||"En consulta"):STL[b.st])+'</span>'+
   (b.st==="pend"?'<button class="mini pri" data-a="link|'+b.id+'">Mandar link de seña</button>':b.st==="sena"?'<button class="mini" data-a="rem|'+b.id+'">Mandar recordatorio</button>':b.st==="conf"&&b.day===TK?'<button class="mini" data-a="done|'+b.id+'">Atendido</button>':"")+'</span></li>'}).join(""):'<li style="cursor:default"><span></span><span class="empty">Sin turnos este día.</span></li>')+'</ul></section>'+
  '<div><section class="box"><h2>Lo que hizo el sistema hoy</h2><ul class="feed">'+S.log.slice().reverse().slice(0,6).map(l=>'<li><span class="fi">'+(FICO[l.k]||"•")+'</span><b>'+esc(l.a)+'</b><time>'+l.t+'</time><small>'+esc(l.b)+'</small></li>').join("")+'</ul></section>'+
  '<section class="box"><h2>'+esc(due.title)+'</h2><ul class="due">'+due.rows.map(x=>'<li><span><b>'+esc(x.a)+'</b><small>'+esc(x.b)+'</small></span>'+(x.sent?'<span class="st conf">Enviado</span>':'<button class="mini" data-a="due|'+esc(x.id)+'">Avisar por WhatsApp</button>')+'</li>').join("")+'</ul><p class="note">'+esc(due.note)+'</p></section>'+
