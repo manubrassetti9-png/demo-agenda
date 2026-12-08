@@ -2,6 +2,8 @@
    Cada página define window.CFG con los datos del rubro. Todo es de ejemplo y queda guardado solo en este navegador. */
 {
 const C=window.CFG,VET=C.rub==="vet";
+const MODE=document.body.dataset.mode==="panel"?"panel":"site";
+if(MODE==="site"&&location.hash==="#panel")location.replace("panel/"+location.search);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$ "+Math.round(n).toLocaleString("es-UY");
@@ -70,17 +72,18 @@ try{const q=new URLSearchParams(location.search),n=(q.get("negocio")||"").trim()
 const MARK=C.markSvg||ini(NAME);
 
 /* barra de demo, hoja de reserva, asistente, aviso y panel */
-document.body.insertAdjacentHTML("afterbegin",'<div class="demobar"><div class="wrap"><span class="pill">Demo</span><span class="txt">'+(MOCK?"Maqueta armada para mostrarle a <b>"+esc(MOCK)+"</b>. No es su sitio oficial: turnos, nombres y precios son de ejemplo.":"Así se vería tu sitio con turnos online. Nombres, turnos y precios son de ejemplo.")+'</span><div class="vseg" role="group" aria-label="Vista"><button data-view="site" aria-pressed="true">Lo que ve el cliente</button><button data-view="panel" aria-pressed="false">Panel '+(VET?"de la veterinaria":"del consultorio")+'</button></div><button class="dlink" id="reset">Reiniciar demo</button></div></div>');
 document.body.insertAdjacentHTML("beforeend",
  '<div class="sheet" id="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sh-name"><div class="sh-top"><span class="mark">'+MARK+'</span><div><b id="sh-name"></b><small>Reserva online</small></div><button class="x" data-close aria-label="Cerrar">×</button></div><div class="sh-body" id="sbody"></div></div></div>'+
- '<button class="wafab" id="wafab" aria-label="Escribinos por WhatsApp"><span class="dot"></span>'+WAICO(22)+'<span class="lb">Escribinos</span></button>'+
+ (MODE==="site"?'<button class="wafab" id="wafab" aria-label="Escribinos por WhatsApp"><span class="dot"></span>'+WAICO(22)+'<span class="lb">Escribinos</span></button>':'')+
  '<section class="bot" id="bot" hidden aria-label="Chat de WhatsApp"><div class="wahead"><span class="mark">'+MARK+'</span><div><b class="bname"></b><small>Asistente automático · responde al instante</small></div><button class="x" id="botx" aria-label="Cerrar chat">×</button></div><div class="bmsgs" id="bmsgs"></div><div class="bqr" id="bqr"></div><form class="bform" id="bform"><input id="bin" placeholder="Escribí un mensaje" autocomplete="off" disabled><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></button></form></section>'+
  '<div class="toast" id="toast" role="status" hidden><span id="toastt"></span><button id="toastb">Ver en el panel</button></div>'+
- '<main id="panel"></main><dialog class="ficha" id="ficha"></dialog>');
+ (MODE==="panel"?'<main id="panel"></main>':'')+'<dialog class="ficha" id="ficha"></dialog>');
 function WAICO(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>'}
 
 /* sitio */
 function paintSite(){
+ if(!$("site"))return;
+ const fs=document.querySelector("footer.site .wrap span:last-child");if(fs&&MOCK)fs.textContent="Maqueta de ejemplo para "+MOCK+": no es su sitio oficial. Turnos, nombres y precios son de ejemplo.";
  document.title=NAME;document.querySelectorAll(".bname").forEach(e=>e.textContent=NAME);document.querySelectorAll(".bmark").forEach(e=>e.innerHTML=MARK);
  $("sh-name").textContent=NAME;
  $("svc-list").innerHTML=SV.map((s,i)=>s.hide?"":'<article class="svc"><span class="ic">'+(C.icons[s.ic]||C.icons.def)+'</span><h3>'+esc(s.n)+'</h3><p>'+esc(s.d)+'</p><div class="row"><span class="pr">'+(s.desde?"<small>desde</small>":"<small>"+s.min+" min</small>")+money(s.p)+'</span><button class="btn sm" data-book="'+i+'">Reservar</button></div></article>').join("");
@@ -129,7 +132,7 @@ function renderBook(){
  else{const b=F.made;
   h='<div class="okc"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3>¡Listo, '+esc(first(F.cli))+'!</h3><p class="sub">'+esc(s.n)+' · '+fmtL(F.k)+' a las '+hm(F.m)+' '+esc(conN(F.ap))+'.</p>'+
   '<div class="minichat"><div class="who">Así te llega por WhatsApp</div><div class="bub">'+esc(confirmTxt(b))+'<time>ahora</time></div><div class="bub">Te escribimos 24 h antes para confirmar. Si no podés venir, tocá «Cambiar el día» y te ofrecemos otros horarios.<time>ahora</time></div><div class="qrs"><span>Confirmo ✓</span><span>Cambiar el día</span></div></div>'+
-  "<button class='go' data-seepanel>Ver cómo le llega "+(VET?"a la veterinaria":"al consultorio")+"</button><button class='go sec' data-close>Volver al sitio</button>"}
+  "<button class='go' data-close>"+(MODE==="panel"?"Listo":"Volver al sitio")+"</button>"}
  el.innerHTML=h;el.scrollTop=0}
 function confirmTxt(b){const p=P(b);return "Hola "+first(p[0])+", tu turno quedó "+(b.st==="pend"?"reservado":"confirmado")+(VET&&p[2]?" para "+p[2]:"")+":\n"+SV[b.svc].n+"\n"+fmtL(b.day)+" · "+hm(b.min)+"\n"+proN(b.pro)+"\n"+(b.st==="pend"?"Podés dejar la seña con este link cuando quieras.":"Recibimos tu seña de "+money(sena(b.svc))+".")+"\n📍 "+C.addr}
 
@@ -164,7 +167,7 @@ function bot(q){
  else if(a==="pay"||a==="nopay"){const d=BOT.d;if(!fits(d.k,d.p,d.m,SV[d.si].min)||!open(d.k,d.m)){say("Uy, ese horario se acaba de ocupar. Te muestro otros:",[["svc|"+d.si,"Ver horarios libres"]]);return}
   const b=addBooking({day:d.k,min:d.m,pro:d.p,svc:d.si,cli:d.cli,tel:"099 555 818",pet:d.pet,esp:d.pet?"Mascota":"",st:a==="pay"?"sena":"pend",src:"wa"});
   say(a==="pay"?"¡Recibimos tu seña! ✅ Tu turno quedó confirmado. "+(d.k===TK?"Te esperamos hoy a las "+hm(d.m)+".":"Te escribo 24 h antes para recordártelo."):"Perfecto, te lo dejo reservado. Te escribo el día antes para confirmarlo.",[["menu","Gracias"]]);
-  toast("Nuevo turno en la agenda: "+first(d.cli)+", "+rel(b.day)+" "+hm(b.min))}
+  }
 }
 function botText(t){if(!t)return;bAdd(true,t);const m=BOT.mode;BOT.mode=null;$("bin").value="";$("bin").disabled=true;
  if(m==="name"){BOT.d.cli=t.slice(0,40);if(VET){BOT.mode="pet";say("Gracias, "+first(t)+". ¿Y cómo se llama tu mascota?")}else conf()}
@@ -180,6 +183,8 @@ const STL={conf:"Confirmó",sena:"Seña paga",pend:"Sin seña",aus:"No vino",ok:
 const SRC={web:"Web",wa:"WhatsApp",tel:"Teléfono"};
 const FICO={pay:"$",bot:"A",rem:"✓",move:"↻",web:"W",human:"?",vac:"V",send:"→"};
 function renderPanel(){
+ if(!$("panel"))return;
+ document.title="Panel · "+NAME;
  const B=S.book.filter(b=>b.st!=="can"),td=B.filter(b=>b.day===DK[0]);
  const conf=td.filter(b=>b.st==="conf"||b.st==="ok").length;
  const wk=B.filter(b=>b.st!=="pend"&&b.st!=="aus").reduce((a,b)=>a+sena(b.svc),0);
@@ -188,7 +193,7 @@ function renderPanel(){
  const nm=nowMin();let curId=null;if(PD===TK){const c=list.find(b=>b.min<=nm&&nm<b.min+dur(b));curId=c&&c.id}
  const due=C.dueList(S,{today,dateAdd,fdate,P});
  const per=DK.slice(0,6).map(k=>[k,B.filter(b=>b.day===k).reduce((a,b)=>a+SV[b.svc].p,0)]),mx=Math.max(...per.map(x=>x[1]),1);
- $("panel").innerHTML='<div class="wrap"><div class="ph"><div><h1>'+(nm<12*60?"Buen día":nm<20*60?"Buenas tardes":"Buenas noches")+', '+esc(NAME)+'</h1><p>'+fmtL(DK[0])[0].toUpperCase()+fmtL(DK[0]).slice(1)+' · todo lo que entra por la web y por WhatsApp cae acá solo.</p></div><button class="btn sm" data-book="-1">+ Agendar turno</button></div>'+
+ $("panel").innerHTML='<div class="wrap"><div class="ph"><div><h1>'+(nm<12*60?"Buen día":nm<20*60?"Buenas tardes":"Buenas noches")+', '+esc(NAME)+'</h1><p>'+fmtL(DK[0])[0].toUpperCase()+fmtL(DK[0]).slice(1)+' · todo lo que entra por la web y por WhatsApp cae acá solo.</p>'+(MOCK?'<p class="note">Maqueta de ejemplo para '+esc(MOCK)+'. Turnos, nombres y precios son de ejemplo.</p>':'<p class="note">Turnos, nombres y precios son de ejemplo.</p>')+'</div><div class="ctas"><button class="btn sm" data-book="-1">+ Agendar turno</button><button class="btn sm line" id="reset">Reiniciar demo</button></div></div>'+
  '<div class="kpis">'+[[td.length,"turnos "+(DK[0]===TK?"hoy":rel(DK[0]))],[conf+" de "+td.length,"confirmados o ya atendidos"],[money(wk),"en señas cobradas por adelantado"],[Math.round(used/cap*100)+" %","agenda ocupada, próx. 6 días"]].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("")+'</div>'+
  '<div class="pcols"><section class="box"><div class="bh"><h2>Agenda · '+(PD===TK?"hoy, ":"")+fmtS(PD)+'</h2><div class="fpro" role="group" aria-label="Profesional"><button data-pf="-1" aria-pressed="'+(PF===-1)+'">Todos</button>'+PR.map((p,i)=>'<button data-pf="'+i+'" aria-pressed="'+(PF===i)+'"><i style="background:'+p.c+'"></i>'+esc(p.short)+'</button>').join("")+'</div></div>'+
  '<div class="dstrip">'+DK.map(k=>{const d=dOf(k),n=B.filter(b=>b.day===k&&(PF===-1||b.pro===PF)).length;return '<button class="dbtn" data-pd="'+k+'" aria-pressed="'+(k===PD)+'"><small>'+(k===TK?"hoy":DW[d.getDay()])+'</small><b>'+d.getDate()+'</b><em>'+n+' turnos</em></button>'}).join("")+'</div>'+
@@ -214,15 +219,12 @@ function act(a,id){
  save();renderPanel();paintSite()}
 
 /* vista */
-function setView(v){document.body.dataset.view=v;document.querySelectorAll(".vseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));if(location.hash!==(v==="panel"?"#panel":"")){history.replaceState(null,"",location.pathname+location.search+(v==="panel"?"#panel":""))}scrollTo(0,0)}
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,[data-f],a[href='#reservar']");if(!t)return;const d=t.dataset;
  if(t.matches("a[href='#reservar']")){e.preventDefault();openBook();return}
- if(d.view){setView(d.view);return}
  if(t.id==="reset"){try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
  if(t.id==="wafab"||d.wa!=null){openBot();return}
  if(t.id==="botx"){closeBot();return}
- if(t.id==="toastb"){$("toast").hidden=true;closeBot();closeBook();setView("panel");return}
  if(d.q!=null){bAdd(true,t.textContent);bot(d.q);return}
  if(d.sc){SC=d.sc;slotCard();return}
  if(d.quick){const [k,m]=d.quick.split("|");openBook({si:C.cardSvc,k,m:+m});return}
@@ -246,7 +248,6 @@ document.addEventListener("click",e=>{
   if(!F.err)F.step=4}
  else if("pay" in d||"nopay" in d){if(!fits(F.k,F.ap,F.m,SV[F.si].min)){F.step=2;F.m=null;renderBook();return}
   F.made=addBooking({day:F.k,min:F.m,pro:F.ap,svc:F.si,cli:F.cli,tel:F.tel,pet:F.pet,esp:F.esp,st:"pay" in d?"sena":"pend",src:"web"});F.step=5}
- else if("seepanel" in d){closeBook();setView("panel");return}
  else return;
  renderBook()});
 function keep(){const v=id=>$(id)?$(id).value.trim():"";F.cli=v("i-cli")||F.cli;F.tel=v("i-tel")||F.tel;F.nota=v("i-nota");if(VET)F.pet=v("i-pet")||F.pet}
@@ -255,6 +256,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("sheet").hidd
 $("bform").addEventListener("submit",e=>{e.preventDefault();botText($("bin").value.trim())});
 $("ficha").addEventListener("click",e=>{if(e.target.id==="ficha")$("ficha").close()});
 if(S.extra)S.extra.forEach(x=>C.people.push(x));
-paintSite();renderPanel();setView(location.hash==="#panel"?"panel":"site");
-setInterval(()=>{if(document.body.dataset.view==="panel"&&!$("ficha").open)renderPanel()},60000);
+paintSite();renderPanel();
+setInterval(()=>{if(MODE==="panel"&&!$("ficha").open)renderPanel()},60000);
 }

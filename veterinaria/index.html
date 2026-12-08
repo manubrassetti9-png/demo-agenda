@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css?v=3">
+<link rel="stylesheet" href="../app.css?v=4"><link rel="stylesheet" href="theme.css?v=4">
 <style>
 /* VOICE everyday: the website a friendly neighbourhood vet would actually ship
    IDEA the vet's front desk open 24 h, plus the pet's vaccine card that reminds the owner
@@ -18,8 +18,6 @@
    COLOUR pure white, deep leaf-green hero band, sunflower yellow for urgency and calls to action
    TYPE Nunito 900 for titles, 400–700 for text
    LAYOUT laptop: hero text left, pets on the slot card right; phone: title, card, then sections stacked */
-:root{--ft:"Nunito";--fd:"Nunito";--brand:#0f7a55;--brand-ink:#fff;--hero:#0f4a35;--hero-ink:#fff;--hero-cta:#ffc83d;--hero-cta-ink:#2b1d00;--urg:#ffc83d;--urg-ink:#2b1d00}
-h1,h2,h3{font-weight:900}
 .hero{background:radial-gradient(110% 90% at 90% 0,#16694b 0,#0f4a35 55%,#0b3a29 100%)}
 .hero .btn.line{color:#fff}
 .pets{display:block;width:min(280px,70%);height:auto;margin:0 0 -6px auto;position:relative;z-index:1}
@@ -137,51 +135,7 @@ h1,h2,h3{font-weight:900}
 <footer class="site"><div class="wrap"><span><b class="bname">Veterinaria Los Robles</b> · Av. Millán 3480 · 099 555 020</span><span>Sitio de demostración con datos de ejemplo.</span></div></footer>
 </div>
 
-<script>
-{
-const I=(d,w)=>'<svg width="'+(w||22)+'" height="'+(w||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
-const PAW='<circle cx="6" cy="9.5" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="14" cy="5.5" r="1.8"/><circle cx="18" cy="9.5" r="1.8"/><path d="M12 11c-2.8 0-5.5 4.2-5.5 6.5 0 1.5 1.2 2.3 2.8 2.3 1.1 0 1.8-.5 2.7-.5s1.6.5 2.7.5c1.6 0 2.8-.8 2.8-2.3 0-2.3-2.7-6.5-5.5-6.5z"/>';
-const people=[["Lucía Fernández","099 555 123","Toto","Perro","Mestizo","4 años","18,2 kg"],["Martín Pereira","098 555 417","Luna","Gato","Común europeo","2 años","4,1 kg"],["Sofía Rodríguez","094 555 260","Simón","Perro","Golden retriever","6 años","31 kg"],["Diego Silva","091 555 884","Mora","Gato","Siamés","9 años","3,8 kg"],["Valentina Gómez","095 555 302","Rocco","Perro","Bulldog francés","3 años","12,5 kg"],["Andrés López","092 555 771","Kira","Perro","Pastor alemán","5 años","29 kg"],["Camila Martínez","099 555 640","Milo","Gato","Mestizo","1 año","3,9 kg"],["Federico Sosa","098 555 219","Lola","Perro","Caniche","8 años","6,3 kg"],["Agustina Díaz","094 555 935","Tom","Gato","Persa","7 años","4,6 kg"],["Nicolás Castro","091 555 508","Bruno","Perro","Labrador","2 años","27 kg"],["Florencia Núñez","095 555 117","Nina","Perro","Beagle","5 años","11 kg"],["Joaquín Méndez","092 555 346","Olivia","Gato","Mestizo","3 años","4,3 kg"],["Micaela Olivera","099 555 782","Coco","Perro","Shih tzu","4 años","6,8 kg"],["Santiago Rivero","098 555 064","Pancho","Perro","Mestizo","10 años","15 kg"],["Rosario Cabrera","094 555 451","Mía","Gato","Bengalí","2 años","4 kg"],["Gonzalo Acosta","091 555 690","Thor","Perro","Border collie","3 años","19 kg"],["Paula Viera","095 555 823","Frida","Perro","Dachshund","6 años","8,2 kg"],["Matías Ferreira","092 555 175","Gala","Gato","Mestizo","5 años","4,4 kg"]];
-const FN=["Carolina","Pablo","Laura","Juan","Mariana","Emiliano","Natalia","Bruno","Lorena","Ignacio","Verónica","Rodrigo","Cecilia","Alejandro","Daniela","Sebastián"],LN=["Silva","González","Rodríguez","Fernández","Pérez","Martínez","Sosa","Suárez","Ramírez","Hernández","Olivera","Morales"];
-const PN=["Max","Lupe","Chispa","Rocky","Canela","Felipe","Nala","Toby","Maya","Oreo","Pelusa","Jack","Lucky","Kiara","Manchita","Zeus","Uma","Benito","Sasha","Pipo"],DB=["Mestizo","Labrador","Caniche","Beagle","Golden retriever","Bulldog francés","Cocker"],CB=["Común europeo","Mestizo","Siamés","Persa"];
-for(let i=0;people.length<56;i++){const cat=i%3===1;people.push([FN[i%FN.length]+" "+LN[(i*5+3)%LN.length],"09"+(1+i%9)+" 555 "+String(100+(i*137)%900),PN[i%PN.length],cat?"Gato":"Perro",cat?CB[i%CB.length]:DB[i%DB.length],(1+(i*7)%12)+((1+(i*7)%12)===1?" año":" años"),cat?(3+(i%3)*.6).toFixed(1).replace(".",",")+" kg":(5+(i*11)%28)+" kg"])}
-const N0=people.length;
-const dayMs=864e5,T0=new Date();T0.setHours(0,0,0,0);
-const on=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d};
-const MO=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"],fd=d=>d.getDate()+" "+MO[d.getMonth()],fy=d=>fd(d)+" "+d.getFullYear();
-function vax(i){const cat=people[i][3]==="Gato";const n=i===0?[24,160,12]:[((i*37+11)%150)-12,((i*53+7)%260)-8,((i*19+5)%95)-6];
- return [["Antirrábica",n[0],365],[cat?"Triple felina":"Séxtuple",n[1],365],["Desparasitación",n[2],90]].map(v=>({n:v[0],next:on(v[1]),last:on(v[1]-v[2]),d:v[1]}))}
-const stv=d=>d<0?['aus',"Vencida"]:d<=30?['pend',"Vence pronto"]:['conf',"Al día"];
-window.CFG={rub:"vet",key:"demo.vet.v2",name:"Veterinaria Los Robles",sena:.3,
- addr:"Av. Millán 3480, Montevideo",addrHint:"Entrada con rampa y sala de espera separada para gatos.",
- markSvg:I(PAW,22),
- hours:[["Lunes a viernes","9:00 a 19:00"],["Sábados","9:00 a 13:00"],["Urgencias fuera de hora","099 555 020"]],
- pros:[{n:"Dra. Florencia Acosta",short:"Dra. Acosta",e:"Clínica general y vacunas",d:"Lunes a sábados · mañana y tarde",c:"#0f7a55"},
-       {n:"Dr. Joaquín Ramos",short:"Dr. Ramos",e:"Cirugía y ecografía",d:"Lunes a viernes · mañana y tarde",c:"#c46a0a"},
-       {n:"Camila Ferreira",short:"Camila",e:"Peluquería canina y felina",d:"Lunes a sábados · baños y cortes con turno",c:"#7c3aed",load:.8}],
- svc:[{n:"Consulta clínica",min:30,p:1300,ic:"paw",d:"Revisión completa, diagnóstico y tratamiento. Incluye control de peso.",pros:[0,1]},
-      {n:"Vacunación",min:30,p:1000,desde:1,ic:"syr",d:"Antirrábica, séxtuple o triple felina, con revisión. Queda en su carnet digital.",pros:[0,1]},
-      {n:"Baño y corte",min:60,p:1300,desde:1,ic:"cut",d:"Según tamaño y pelaje. Incluye corte de uñas y limpieza de oídos.",pros:[2]},
-      {n:"Ecografía",min:30,p:2600,ic:"scan",d:"Abdominal o de control, con informe el mismo día.",pros:[1]},
-      {n:"Control de cachorros y gatitos",min:30,p:1100,ic:"heart",d:"Plan de vacunas, desparasitación y alimentación para los primeros meses.",pros:[0]},
-      {n:"Urgencia",min:30,p:1800,hide:1,ic:"bolt",d:"Te la vemos en el día.",pros:[0,1]},
-      {n:"Castración: consulta previa",min:30,p:1300,ic:"shield",d:"Revisión y análisis previos, y te damos fecha para la cirugía.",pros:[1]}],
- icons:{paw:I(PAW),syr:I('<path d="m18 2 4 4M15 5l4 4M17 7 7.5 16.5M14 4l6 6-9 9H5v-6zM5 19l-3 3M9 9l2 2M7 11l2 2"/>'),cut:I('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>'),scan:I('<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>'),heart:I('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),bolt:I('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),shield:I('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/>'),any:I('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),def:I(PAW)},
- people,cardSvc:0,urgSvc:5,urgLabel:"Es una urgencia",botSvcs:[0,1,2,5,4],
- urgTxt:"Si tu mascota tiene dificultad para respirar, sangra, convulsiona, comió algo tóxico o fue atropellada, llamanos ya al 099 555 020 y vení directo, sin turno. Si no es tan grave, te reservo el primer lugar del día.",
- faq:[["¿Atienden gatos aparte?","Sí. Tenemos sala de espera separada para gatos y les damos turnos en horarios más tranquilos."],["¿Por qué piden seña?","Para que el horario quede reservado para tu mascota. Es el 30 % de la consulta, se descuenta del total y, si avisás con 24 horas, te la devolvemos o cambiás el día."],["¿Cómo sé cuándo le toca la próxima vacuna?","Queda en su carnet digital y te mandamos un WhatsApp una semana antes, con el link para reservar."],["¿Hacen peluquería a gatos?","Sí, baño y corte para perros y gatos, con turno. El precio depende del tamaño y del pelaje."],["¿Qué hago si es una urgencia fuera de hora?","Llamá al 099 555 020. Si es grave, vení directo sin turno."]],
- dueSent:"Aviso de vacuna enviado",
- dueList(S){const rows=[];for(let i=0;i<N0;i++){vax(i).forEach(v=>{if(v.n!=="Desparasitación"&&v.d<=30&&v.d>=-20)rows.push({id:"v"+i+v.n,a:people[i][2]+" ("+people[i][0]+")",b:v.n+(v.d<0?" vencida desde el "+fd(v.next):" vence el "+fd(v.next))+" · "+people[i][1],d:v.d,sent:(S.sent||[]).includes("v"+i+v.n)})})}
-  rows.sort((a,b)=>a.d-b.d);return {title:"Vacunas por vencer",rows:rows.slice(0,5),note:"Cada aviso sale por WhatsApp con el link para reservar. Los que reservan aparecen solos en la agenda."}},
- ficha(b,i,h){const p=people[i];if(i>=N0)return '<h3>Paciente nuevo</h3><p class="mut" style="margin:0">'+h.esc(b.pet||"")+' se registró al reservar. En la primera consulta se completan especie, raza, peso y vacunas.</p>';
-  return '<div class="kv"><div><small>Especie</small><b>'+p[3]+'</b></div><div><small>Raza</small><b>'+p[4]+'</b></div><div><small>Edad</small><b>'+p[5]+'</b></div><div><small>Peso</small><b>'+p[6]+'</b></div></div>'+(i%6===3?'<div class="alert">Alérgico a la amoxicilina</div>':"")+
-   '<h3>Carnet de vacunas</h3><div class="tbl"><table><thead><tr><th>Vacuna</th><th>Última</th><th>Próxima</th><th>Estado</th></tr></thead><tbody>'+vax(i).map(v=>{const s=stv(v.d);return '<tr><td>'+v.n+'</td><td>'+fy(v.last)+'</td><td>'+fy(v.next)+'</td><td><span class="st '+s[0]+'">'+s[1]+'</span></td></tr>'}).join("")+'</tbody></table></div>'+
-   '<h3>Historial</h3><ul class="hist">'+[[40+i*3,"Consulta clínica · control general"],[120+i*5,"Vacunación"],[300+i*7,"Desparasitación y control de peso"]].map(x=>'<li><span>'+h.fdate(h.dateAdd(-x[0]))+'</span><b>'+x[1]+'</b></li>').join("")+'</ul>'}};
-/* carnet de muestra de Toto en el sitio */
-const v=vax(0);document.getElementById("carnet-rows").innerHTML=v.map(x=>{const s=stv(x.d);return '<div class="vrow"><b>'+x.n+'</b><span class="st '+s[0]+'">'+s[1]+'</span><small>Última: '+fy(x.last)+' · próxima: '+fy(x.next)+'</small></div>'}).join("");
-const nx=v.slice().sort((a,b)=>a.d-b.d)[0];document.getElementById("carnet-next").textContent="Próxima: "+nx.n.toLowerCase()+" el "+fd(nx.next)+". Te avisamos una semana antes.";
-}
-</script>
-<script src="../app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="../app.js?v=4"></script>
 </body>
 </html>
