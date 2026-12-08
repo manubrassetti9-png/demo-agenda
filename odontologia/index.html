@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Dental Sur</title>
+<meta name="claude:search" content="Demo del sitio web de una clínica dental con turnos online: el paciente ve los turnos libres, reserva con seña desde el celular y recibe la confirmación por WhatsApp, y un asistente de WhatsApp responde y agenda solo. Incluye el panel del consultorio con la agenda por profesional, recordatorios, fichas de pacientes y controles pendientes. Datos de ejemplo.">
+<meta name="description" content="Demo de sitio con turnos online para una clínica dental. Datos de ejemplo.">
+<meta name="theme-color" content="#0b2e86">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css?v=3">
+<style>
+/* VOICE everyday: the website a neighbourhood dental clinic would actually ship
+   IDEA the clinic's front desk, open 24 h: free slots on show, booking, WhatsApp that answers itself
+   PICTURE the live "Turnos libres" card in the hero, then a WhatsApp phone with the real reminder
+   COLOUR pure white, deep cobalt hero band, fresh mint for urgency and highlights
+   TYPE Plus Jakarta Sans 800 for titles, 400–600 for text
+   LAYOUT laptop: hero text left, slot card right; phone: title, card, then sections stacked */
+:root{--ft:"Plus Jakarta Sans";--fd:"Plus Jakarta Sans";--brand:#1447e6;--brand-ink:#fff;--hero:#0b2e86;--hero-ink:#fff;--hero-cta:#5cf0c4;--hero-cta-ink:#04261d;--urg:#5cf0c4;--urg-ink:#04261d}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1a49c8 0,#0b2e86 55%,#082467 100%)}
+.hero .btn.line{color:#fff}
+.urg .btn{background:#04261d;color:#fff}
+.where{display:grid;gap:4px}
+.where b{font-size:17px}
+</style>
+</head>
+<body data-view="site">
+<div id="site">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#"><span class="mark bmark"></span><span class="bname">Clínica Dental Sur</span></a>
+  <nav aria-label="Secciones"><a href="#tratamientos">Tratamientos</a><a href="#equipo">Equipo</a><a href="#horarios">Horarios</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn sm" href="#reservar">Reservar turno</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Reservá tu turno con el dentista en un minuto.</h1>
+    <p class="lead">Elegí día y horario desde el celular, a cualquier hora. Te confirmamos al instante y te recordamos por WhatsApp el día antes.</p>
+    <div class="ctas"><a class="btn alt" href="#reservar">Reservar turno</a><button class="btn line" data-wa>Escribinos por WhatsApp</button></div>
+    <ul class="facts">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Urgencias en el día</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.2 1.2-4.4 3.5-4.4s3.5 2.2 3.5 4.4"/></svg>Niños y adultos</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Hasta 6 cuotas con tarjeta</li>
+    </ul>
+  </div>
+  <div class="side"><div class="slotcard" id="slotcard"></div></div>
+</div></section>
+
+<section class="band" id="tratamientos"><div class="wrap">
+  <div class="sec-h"><h2>Tratamientos y precios</h2><p>Precios de referencia. Antes de empezar cualquier tratamiento te damos el presupuesto por escrito.</p></div>
+  <div class="svcs" id="svc-list"></div>
+</div></section>
+
+<section class="band tint"><div class="wrap split">
+  <div>
+    <h2>Te avisamos por WhatsApp, sin que tengas que llamar.</h2>
+    <p class="lead">Desde que reservás hasta el día del turno, todo pasa por el chat. Y si escribís a las 11 de la noche, igual te contestamos.</p>
+    <ul class="ticks">
+      <li>Confirmación apenas reservás, con día, hora y dirección.</li>
+      <li>Recordatorio 24 horas antes: confirmás con un toque.</li>
+      <li>Si no podés venir, elegís otro horario desde el mismo chat.</li>
+      <li>El asistente responde precios, horarios y urgencias al instante.</li>
+    </ul>
+    <button class="btn wa" data-wa>Probar el chat</button>
+  </div>
+  <div class="phonechat" aria-label="Ejemplo de conversación por WhatsApp"><div class="scr">
+    <div class="wahead"><span class="mark bmark"></span><div><b class="bname">Clínica Dental Sur</b><small>Cuenta de empresa</small></div></div>
+    <div class="chatlog">
+      <div class="bub">Hola Lucía, te recordamos tu turno de mañana:
+Limpieza y destartraje
+Jueves · 10:30 con la Dra. Méndez
+¿Confirmás?<time>9:00</time></div>
+      <div class="bub me">Confirmo ✓<time>9:12 ✓✓</time></div>
+      <div class="bub">¡Gracias! Te esperamos. Si llegás en auto, hay lugar en la cuadra.<time>9:12</time></div>
+      <div class="bub me">Che, ¿tienen algo para mi hijo de 7 la semana que viene?<time>9:14 ✓✓</time></div>
+      <div class="bub">Sí. La Dra. Bentancor atiende niños el martes a las 15:00 o el miércoles a las 16:30. ¿Te reservo alguno?<time>9:14</time></div>
+    </div>
+  </div></div>
+</div></section>
+
+<section class="band" id="equipo"><div class="wrap">
+  <div class="sec-h"><h2>El equipo</h2><p>Reservás directo con quien te atiende, o con el primero que tenga lugar.</p></div>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="urg"><div class="wrap">
+  <div><h2>¿Te duele una muela? Te vemos en el día.</h2><p id="urg-next"></p></div>
+  <button class="btn" data-book="5">Reservar urgencia</button>
+</div></section>
+
+<section class="band" id="horarios"><div class="wrap">
+  <div class="info">
+    <div><h3>Horarios</h3><ul class="hours" id="hours"></ul></div>
+    <div class="where"><h3>Dónde estamos</h3><b>Bulevar Artigas 1150, Montevideo</b><span class="mut">Planta baja, con rampa de acceso. Estacionamiento en la cuadra.</span><span class="mut">Teléfono y WhatsApp: 099 555 010</span></div>
+    <div><h3>Formas de pago</h3><p class="mut" style="margin:0">Efectivo, débito y crédito en hasta 6 cuotas. La seña de la reserva se paga online y se descuenta del total.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="preguntas"><div class="wrap split" style="align-items:start">
+  <div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escribinos: el asistente responde al instante y, si hace falta, te deriva con recepción.</p><button class="btn wa" data-wa>Escribinos</button></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap"><h2>Tu próximo turno, en un minuto.</h2><a class="btn" href="#reservar">Reservar turno</a></div></section>
+<footer class="site"><div class="wrap"><span><b class="bname">Clínica Dental Sur</b> · Bulevar Artigas 1150 · 099 555 010</span><span>Sitio de demostración con datos de ejemplo.</span></div></footer>
+</div>
+
+<script>
+{
+const I=(d,w)=>'<svg width="'+(w||22)+'" height="'+(w||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const TOOTH='<path d="M7 3C4.5 3 3 5 3 7.5c0 2 .8 3.5 1.5 5 .6 1.4.8 3 1.1 4.8.3 1.9.8 3.7 2 3.7 1.3 0 1.5-2 1.9-3.7.3-1.3.7-2.3 2.5-2.3s2.2 1 2.5 2.3c.4 1.7.6 3.7 1.9 3.7 1.2 0 1.7-1.8 2-3.7.3-1.8.5-3.4 1.1-4.8.7-1.5 1.5-3 1.5-5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>';
+const people=[["Lucía Fernández","099 555 123"],["Martín Pereira","098 555 417"],["Sofía Rodríguez","094 555 260"],["Diego Silva","091 555 884"],["Valentina Gómez","095 555 302"],["Andrés López","092 555 771"],["Camila Martínez","099 555 640"],["Federico Sosa","098 555 219"],["Agustina Díaz","094 555 935"],["Nicolás Castro","091 555 508"],["Florencia Núñez","095 555 117"],["Joaquín Méndez","092 555 346"],["Micaela Olivera","099 555 782"],["Santiago Rivero","098 555 064"],["Rosario Cabrera","094 555 451"],["Gonzalo Acosta","091 555 690"],["Paula Viera","095 555 823"],["Matías Ferreira","092 555 175"]];
+const FN=["Carolina","Pablo","Laura","Juan","Mariana","Emiliano","Natalia","Bruno","Lorena","Ignacio","Verónica","Rodrigo","Cecilia","Alejandro","Daniela","Sebastián"],LN=["Silva","González","Rodríguez","Fernández","Pérez","Martínez","Sosa","Suárez","Ramírez","Hernández","Olivera","Morales"];
+for(let i=0;people.length<56;i++)people.push([FN[i%FN.length]+" "+LN[(i*5+3)%LN.length],"09"+(1+i%9)+" 555 "+String(100+(i*137)%900)]);
+const N0=people.length;
+const TREAT=["Consulta y diagnóstico","Limpieza y destartraje","Arreglo de caries","Control","Radiografía panorámica","Extracción simple"];
+window.CFG={rub:"dent",key:"demo.dental.v2",name:"Clínica Dental Sur",sena:.3,
+ addr:"Bulevar Artigas 1150, Montevideo",addrHint:"Planta baja, con rampa. Estacionamiento en la cuadra.",
+ markSvg:I(TOOTH,22),
+ hours:[["Lunes a viernes","9:00 a 19:00"],["Sábados","9:00 a 13:00"],["Domingos y feriados","Cerrado"]],
+ pros:[{n:"Dra. Carolina Méndez",short:"Dra. Méndez",e:"Odontología general y estética",d:"Lunes a sábados · mañana y tarde",c:"#1447e6"},
+       {n:"Dr. Pablo Suárez",short:"Dr. Suárez",e:"Ortodoncia e implantes",d:"Lunes a viernes · mañana y tarde",c:"#0f8f7f"},
+       {n:"Dra. Inés Bentancor",short:"Dra. Bentancor",e:"Odontopediatría (niños hasta 14 años)",d:"Lunes a viernes · tarde",c:"#c93a74",load:.7}],
+ svc:[{n:"Consulta y diagnóstico",min:30,p:1800,ic:"tooth",d:"Revisión completa, radiografía si hace falta y presupuesto por escrito.",pros:[0,1]},
+      {n:"Limpieza y destartraje",min:45,p:2400,ic:"spark",d:"Sacamos el sarro y la placa, pulido y control de encías. Recomendado cada 6 meses.",pros:[0,1]},
+      {n:"Arreglo de caries",min:45,p:3200,ic:"shield",d:"Restauración con resina del mismo color del diente, en una sola sesión.",pros:[0,1]},
+      {n:"Blanqueamiento",min:60,p:9500,desde:1,ic:"spark",d:"En consultorio, con control a los 15 días. Primero vemos si es para vos.",pros:[0]},
+      {n:"Control de ortodoncia",min:30,p:1600,ic:"brace",d:"Ajuste de brackets o alineadores, para pacientes en tratamiento.",pros:[1]},
+      {n:"Urgencia por dolor",min:30,p:2000,hide:1,ic:"bolt",d:"Si te duele, te vemos en el día y aliviamos el dolor en la consulta.",pros:[0,1]},
+      {n:"Consulta para niños",min:30,p:1700,ic:"kid",d:"Primera visita sin miedo, flúor, selladores y control de la boca que crece.",pros:[2]}],
+ icons:{tooth:I(TOOTH),spark:I('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),shield:I('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),brace:I('<path d="M3 9c3 2 15 2 18 0M3 15c3-2 15-2 18 0"/><rect x="6" y="9.5" width="3" height="5" rx="1"/><rect x="15" y="9.5" width="3" height="5" rx="1"/>'),bolt:I('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),kid:I('<circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7M10.5 8h.01M13.5 8h.01"/>'),any:I('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),def:I(TOOTH)},
+ people,cardSvc:0,urgSvc:5,urgLabel:"Tengo dolor",botSvcs:[0,1,2,5,6],
+ urgTxt:"Si tenés dolor fuerte, hinchazón o se te rompió un diente, te vemos en el día. Mientras tanto podés tomar el analgésico que uses habitualmente y evitar lo muy frío o muy caliente. Si hay fiebre o la cara se hincha mucho, consultá en emergencia.",
+ faq:[["¿Atienden por mutualista o seguro?","No trabajamos con mutualistas. Te damos boleta para que, si tu seguro lo cubre, puedas pedir el reintegro."],["¿Por qué piden seña?","Para que el horario quede reservado para vos. Es el "+30+" % de la consulta, se descuenta del total y, si avisás con 24 horas, te la devolvemos o cambiás el día."],["¿Puedo cambiar o cancelar el turno?","Sí, desde el mismo WhatsApp del recordatorio. Tocás «Cambiar el día» y te ofrecemos los horarios libres."],["¿Atienden niños?","Sí, la Dra. Bentancor atiende niños hasta 14 años, de lunes a viernes por la tarde."],["¿Hacen presupuesto antes?","Siempre. En la consulta de diagnóstico te damos el plan y el presupuesto por escrito, sin compromiso."]],
+ dueSent:"Recordatorio de control enviado",
+ dueList(S,h){const rows=[];people.slice(0,N0).forEach((p,i)=>{const m=4+(i*5)%7;if(m>=6&&rows.length<5)rows.push({id:"c"+i,a:p[0],b:"Última limpieza hace "+m+" meses · "+p[1],sent:(S.sent||[]).includes("c"+i)})});
+  return {title:"Controles de 6 meses pendientes",rows,note:"El sistema detecta quién no volvió al control y le manda un mensaje con el link para reservar."}},
+ ficha(b,i,h){if(i>=N0)return '<h3>Paciente nuevo</h3><p class="mut" style="margin:0">Reservó online. Los datos de la primera consulta quedan cargados acá.</p>';
+  const m=4+(i*5)%7,vis=3+(i*3)%9,since=2019+(i%5);
+  const hist=[[m*30,TREAT[1]],[m*30+40,TREAT[i%3===0?2:3]],[m*30+200,TREAT[0]]];
+  return '<div class="kv"><div><small>Paciente desde</small><b>'+since+'</b></div><div><small>Visitas</small><b>'+vis+'</b></div><div><small>Última visita</small><b>hace '+m+' meses</b></div><div><small>Saldo</small><b>$ 0</b></div></div>'+
+   (i%5===2?'<div class="alert">Alergia a la penicilina</div>':"")+(i%4===1?'<p class="note">Plan en curso: ortodoncia con alineadores, control mensual (sesión '+(3+i%9)+' de 18).</p>':"")+
+   '<h3>Historial</h3><ul class="hist">'+hist.map(x=>'<li><span>'+h.fdate(h.dateAdd(-x[0]))+'</span><b>'+x[1]+'</b></li>').join("")+'</ul>'}};
+}
+</script>
+<script src="../app.js?v=3"></script>
+</body>
+</html>
