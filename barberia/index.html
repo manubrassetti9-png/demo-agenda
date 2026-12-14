@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbería Del Puerto</title>
+<meta name="claude:search" content="Demo del sitio web de una barbería con turnos online: corte, barba, afeitado con navaja y platinado se reservan desde el celular con seña, eligiendo barbero y horario. Incluye la ficha de cada cliente con su corte, el aviso para volver a cortarse y el panel del local con la agenda por barbero. Datos de ejemplo.">
+<meta name="description" content="Demo de sitio con turnos online para una barbería. Datos de ejemplo.">
+<meta name="theme-color" content="#17130e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css?v=5"><link rel="stylesheet" href="theme.css?v=5">
+<style>
+/* VOICE everyday: the site a busy neighbourhood barbershop would actually ship
+   IDEA your chair with your barber, booked in a minute, and they remember your fade
+   PICTURE a barber pole and crossed razor above the live "Turnos libres" card; below, the client's cut card
+   COLOUR near-black hero, brass gold for calls to action, warm off-white page
+   TYPE Bebas Neue for titles, Barlow for text */
+:root{--bg:light-dark(#f7f4ee,#100d0a);--card:light-dark(#ffffff,#1a1612)}
+.hero{background:radial-gradient(110% 90% at 90% 0,#3a2d1d 0,#17130e 55%,#0e0b08 100%)}
+.hero h1{font-size:clamp(46px,7vw,78px);line-height:.98}
+.hero .btn.line{color:#fff}
+h2{font-size:clamp(32px,4vw,44px)}
+.pole{display:block;width:min(240px,62%);height:auto;margin:0 0 -8px auto;position:relative;z-index:1}
+.band.tint{background:light-dark(#efe8dc,#1a150f)}
+.urg .btn{background:#17130e;color:#fff}
+.where{display:grid;gap:4px}
+.where b{font-size:17px}
+.fcard{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:22px;max-width:480px;margin-inline:auto;box-shadow:0 24px 48px -30px rgba(23,19,14,.6)}
+.fcard .top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.fcard .pic{width:60px;height:60px;border-radius:50%;background:#c9963f;display:grid;place-items:center;flex:none;font:400 30px var(--fd);color:#17130e}
+.fcard h3{font-size:30px}
+.fcard p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.frow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.frow span{color:var(--mut)}
+.frow b{text-align:right}
+.nextv{margin-top:12px;background:color-mix(in srgb,#c9963f 30%,var(--card));border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px}
+</style>
+</head>
+<body data-view="site">
+<div id="site">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#"><span class="mark bmark"></span><span class="bname">Barbería Del Puerto</span></a>
+  <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#ficha">Tu corte</a><a href="#equipo">Barberos</a><a href="#horarios">Horarios</a></nav>
+  <a class="btn sm" href="#reservar">Reservar turno</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Tu silla, con tu barbero, sin esperar.</h1>
+    <p class="lead">Corte, barba y afeitado con navaja. Elegís barbero y horario desde el celular, a cualquier hora, y te avisamos antes del turno.</p>
+    <div class="ctas"><a class="btn alt" href="#reservar">Reservar turno</a><button class="btn line" data-wa>Escribinos</button></div>
+    <ul class="facts">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reservás en un minuto</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>Tu barbero sabe cómo te gusta</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>Aviso antes de cada turno</li>
+    </ul>
+  </div>
+  <div class="side">
+    <svg class="pole" viewBox="0 0 240 150" aria-hidden="true">
+      <defs><clipPath id="pc"><rect x="150" y="22" width="34" height="106" rx="6"/></clipPath></defs>
+      <rect x="146" y="10" width="42" height="14" rx="7" fill="#c9963f"/>
+      <rect x="146" y="126" width="42" height="14" rx="7" fill="#c9963f"/>
+      <rect x="150" y="22" width="34" height="106" rx="6" fill="#f7f4ee"/>
+      <g clip-path="url(#pc)">
+        <path d="M130 40l70-36v14l-70 36zM130 66l70-36v14l-70 36zM130 92l70-36v14l-70 36zM130 118l70-36v14l-70 36zM130 144l70-36v14l-70 36z" fill="#b23a2e"/>
+        <path d="M130 53l70-36v7l-70 36zM130 79l70-36v7l-70 36zM130 105l70-36v7l-70 36zM130 131l70-36v7l-70 36z" fill="#2c4f8a"/>
+      </g>
+      <g transform="rotate(-35 70 80)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 80h44"/><path d="M84 80h28l6-8H84z" fill="#c9963f" stroke="#c9963f"/>
+      </g>
+      <circle cx="36" cy="30" r="4" fill="#c9963f"/><circle cx="22" cy="56" r="2.5" fill="#c9963f"/><circle cx="214" cy="70" r="3" fill="#c9963f"/>
+    </svg>
+    <div class="slotcard" id="slotcard"></div>
+  </div>
+</div></section>
+
+<section class="band" id="servicios"><div class="wrap">
+  <div class="sec-h"><h2>Servicios y precios</h2><p>Precios de referencia. El platinado depende del largo: te lo confirmamos antes de empezar.</p></div>
+  <div class="svcs" id="svc-list"></div>
+</div></section>
+
+<section class="band tint" id="ficha"><div class="wrap split">
+  <div>
+    <h2>Tu corte, siempre igual.</h2>
+    <p class="lead">Queda guardado cómo te gusta el fade, la máquina que usamos y cómo llevás la barba. La próxima vez sale igual, aunque te atienda otro barbero.</p>
+    <ul class="ticks">
+      <li>Confirmación al reservar y recordatorio el día antes.</li>
+      <li>Aviso cuando ya te toca volver a cortarte, con el link para reservar.</li>
+      <li>Cambiás o cancelás el turno desde el mismo aviso.</li>
+      <li>Si se libera un horario antes, te lo ofrecemos.</li>
+    </ul>
+    <a class="btn" href="#reservar">Reservar turno</a>
+  </div>
+  <div class="fcard" aria-label="Ejemplo de ficha de cliente">
+    <div class="top"><span class="pic">M</span><div><h3>Martín</h3><p>Cliente desde 2021 · 22 visitas</p></div></div>
+    <div class="frow"><span>Corte</span><b>Fade bajo, máquina 1, tijera arriba</b></div>
+    <div class="frow"><span>Barba</span><b>Contorno marcado, rebajada al 3</b></div>
+    <div class="frow"><span>Lo atiende</span><b>Facundo</b></div>
+    <div class="frow"><span>Cada cuánto viene</span><b>Cada 3 semanas</b></div>
+    <div class="nextv" id="ficha-next"></div>
+  </div>
+</div></section>
+
+<section class="band" id="equipo"><div class="wrap">
+  <div class="sec-h"><h2>Los barberos</h2><p>Reservás con el que ya te conoce, o con el primero que tenga lugar.</p></div>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="urg"><div class="wrap">
+  <div><h2>¿Necesitás el corte hoy?</h2><p id="urg-next"></p></div>
+  <button class="btn" data-book="0">Buscar lugar hoy</button>
+</div></section>
+
+<section class="band" id="horarios"><div class="wrap">
+  <div class="info">
+    <div><h3>Horarios</h3><ul class="hours" id="hours"></ul></div>
+    <div class="where"><h3>Dónde estamos</h3><b>Sarandí 512, Ciudad Vieja</b><span class="mut">A media cuadra de la plaza Matriz.</span><span class="mut">Teléfono y WhatsApp: 099 555 040</span></div>
+    <div><h3>Formas de pago</h3><p class="mut" style="margin:0">Efectivo, débito, crédito y transferencia. La seña de la reserva se paga online y se descuenta del total.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="preguntas"><div class="wrap split" style="align-items:start">
+  <div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escribinos y te respondemos.</p><button class="btn wa" data-wa>Escribinos</button></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap"><h2>Tu próximo corte, en un minuto.</h2><a class="btn" href="#reservar">Reservar turno</a></div></section>
+<footer class="site"><div class="wrap"><span><b class="bname">Barbería Del Puerto</b> · Sarandí 512 · 099 555 040</span><span>Sitio de demostración con datos de ejemplo.</span></div></footer>
+</div>
+
+<script src="config.js?v=5"></script>
+<script src="../app.js?v=5"></script>
+</body>
+</html>
